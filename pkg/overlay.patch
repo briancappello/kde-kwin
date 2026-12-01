@@ -1,35 +1,17 @@
 --- a/PKGBUILD
 +++ b/PKGBUILD
-@@ -1,6 +1,13 @@
- # Maintainer: Felix Yan <felixonmars@archlinux.org>
- # Maintainer: Antonio Rojas <arojas@archlinux.org>
+@@ -3,2 +3,10 @@
  # Contributor: Andrea Scarpino <andrea@archlinux.org>
 +#
 +# LOCAL OVERLAY (kde-kwin repo): this is the upstream Arch PKGBUILD with our
 +# patches layered on. Regenerate via ./update.sh; the overlay itself lives in
 +# overlay.patch.
 +#
-+# NOTE: overlay is version-agnostic — it never touches pkgver or the tarball
-+# sha256sum, so point releases don't cause packaging drift.
++# NOTE: overlay is version-agnostic — it never touches pkgver, the tarball
++# sha256sum, or the upstream cherry-pick list, so point releases don't cause
++# packaging drift.
  
- pkgname=kwin
- pkgver=6.8.2
-@@ -94,6 +101,12 @@
- source=(
-   https://download.kde.org/stable/plasma/$_dirver/$pkgname-$pkgver.tar.xz{,.sig}
-   https://invent.kde.org/plasma/kwin/-/commit/c9d720793bbcef9483ab290673032d39441c0e6f.patch
-+  # --- local overlay patches (kde-kwin repo) ---
-+  swap-gesture-fingers.patch
-+  screen-edge-corners.patch
-+  virtual-desktops-debug.patch
-+  virtual-desktops-fix.patch
-+  evdi-resume-fix.patch
- )
- sha256sums=('ea5e68d957c7d70abed97222a592d4445fda29129e20942658badd224ee138b4'
-             'SKIP'
-@@ -104,8 +117,24 @@
-               '90A968ACA84537CC27B99EAF2C8DF587A6D4AAC1'  # Nicolas Fella <nicolas.fella@kde.org>
-               '1FA881591C26B276D7A5518EEAAF29B42A678C20') # Marco Martin <notmart@gmail.com>
+@@ -108,2 +116,20 @@ validpgpkeys=('E0A3EB202F8E57528E13E72FD7574483BB57B18D'  # Jonathan Esk-Riddell
  
 +# --- local overlay patch checksums (kde-kwin repo); appended so the overlay
 +#     never has to touch the upstream tarball sha256sum line above ---
@@ -39,16 +21,24 @@
 +             'ced0fa2c7bb0335637b8464543163819b5a551d66934297119c80ebd22f72b24'
 +             '2fe62711d98f580716063a88486e7d644ba667e103d93714370356183279a6d3')
 +
++# --- local overlay patches (kde-kwin repo); appended so the overlay never has
++#     to match the upstream cherry-pick list inside source=() ---
++source+=(
++  swap-gesture-fingers.patch
++  screen-edge-corners.patch
++  virtual-desktops-debug.patch
++  virtual-desktops-fix.patch
++  evdi-resume-fix.patch
++)
++
  prepare() {
-   patch -d $pkgname-$pkgver -p1 < c9d720793bbcef9483ab290673032d39441c0e6f.patch # Fix crashes
+@@ -112,2 +138,9 @@ prepare() {
+   patch -p1 -i ../47f038220448a57e3b071b9d1d70c835e7387128.patch # https://bugs.kde.org/528936
 +
 +  # --- local overlay patches (kde-kwin repo); -F0 = no fuzz, fail loudly on drift ---
-+  cd $pkgname-$pkgver
 +  patch -Np1 -F0 -i ../swap-gesture-fingers.patch
 +  patch -Np1 -F0 -i ../screen-edge-corners.patch
 +  patch -Np1 -F0 -i ../virtual-desktops-debug.patch
 +  patch -Np1 -F0 -i ../virtual-desktops-fix.patch
 +  patch -Np1 -F0 -i ../evdi-resume-fix.patch
  }
- 
- build() {
