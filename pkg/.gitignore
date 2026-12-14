@@ -14,7 +14,7 @@
 # class and explicitly un-ignore the patches we actually own.
 #
 # Adding a new local overlay patch? Add a !-line for it here as well as to
-# PKGBUILD's source=() and sha256sums+=().
+# PKGBUILD's source+=() and sha256sums+=().
 *.patch
 !overlay.patch
 !screen-edge-corners.patch

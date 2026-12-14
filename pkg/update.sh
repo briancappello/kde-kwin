@@ -139,7 +139,7 @@ drift_die() {
 }
 
 cp "$tmp/PKGBUILD.upstream.new" "$tmp/PKGBUILD"
-if ! patch -p1 -d "$tmp" --no-backup-if-mismatch <overlay.patch >/dev/null 2>&1; then
+if ! patch -p1 -F0 -d "$tmp" --no-backup-if-mismatch <overlay.patch >/dev/null 2>&1; then
   drift_die "overlay.patch did NOT apply to the new upstream PKGBUILD."
 fi
 
