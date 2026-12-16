@@ -11,7 +11,7 @@
 +# sha256sum, or the upstream cherry-pick list, so point releases don't cause
 +# packaging drift.
  
-@@ -104,2 +112,30 @@
+@@ -106,4 +114,30 @@
  
 +# --- local overlay patch checksums (kde-kwin repo); appended so the overlay
 +#     never has to touch the upstream tarball sha256sum line above ---
@@ -31,7 +31,9 @@
 +  evdi-resume-fix.patch
 +)
 +
-+prepare() {
+ prepare() {
+   patch -d $pkgname-$pkgver -p1 < 610e4f3b0fa4c97838f28c981321e8ec2068aef2.patch # Fix screencasting regression
++
 +  # --- local overlay patches (kde-kwin repo); -F0 = no fuzz, fail loudly on drift ---
 +  cd $pkgname-$pkgver
 +  patch -Np1 -F0 -i ../swap-gesture-fingers.patch
@@ -39,6 +41,4 @@
 +  patch -Np1 -F0 -i ../virtual-desktops-debug.patch
 +  patch -Np1 -F0 -i ../virtual-desktops-fix.patch
 +  patch -Np1 -F0 -i ../evdi-resume-fix.patch
-+}
-+
- build() {
+ }
